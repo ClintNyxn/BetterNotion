@@ -1,15 +1,26 @@
-import { useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import Navbar from "./components/navbar.jsx";
-import Title from "./components/title.jsx";
+import { useState } from "react";
+import TitleDesc from "./titledesc.jsx";
+
 
 function Main() {
+  const todoArr = [{ title: "eat", desc: "banana", }];
+  
+  const [updated, setUpdated] = useState([...todoArr]);
+  const [search, setSearch] = useState('')
+
   return (
-    <div className="bg-[#707793] w-[100vw] h-[100vh]">
-      <Navbar />
-      <Title />
+    <div>
+      <input type='text' name='search' placeholder="Search" value={search} onChange={(e) => {setSearch(e.target.value)}}></input>
+
+      <TitleDesc updated={updated} setUpdated={setUpdated} />
+
+      {updated
+        .filter((i) => i.title.toLowerCase().includes(search.toLowerCase()))
+        .map((item) => (<div> <h3>{item.title}</h3> <p>{item.desc}</p> </div>))}
     </div>
   );
 }
 
-createRoot(document.querySelector("#root")).render(<Main />);
+const root = createRoot(document.getElementById("root"));
+root.render(<Main />);
