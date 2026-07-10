@@ -10,8 +10,13 @@ const title = () => {
         <button className="py-1 bg-amber-200 rounded-md">Submit</button>
       </section>
 
-      <section className="w-screen h-100 bg-gray-300">
-
+      <section className="w-screen h-100 bg-gray-300 ">
+        <ul className="m-5">
+          <li>item 1</li>
+          <li>item 2</li>
+          <li>item 3</li>
+          <li>item 4</li>
+        </ul>
       </section>
 
     </div>
