@@ -1,26 +1,52 @@
 import { createRoot } from "react-dom/client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 import TitleDesc from "./titledesc.jsx";
 
-
 function Main() {
-  const todoArr = [{ title: "eat", desc: "banana", }];
-  
+  const todoArr = [{ title: "eat", desc: "banana" }];
+
   const [updated, setUpdated] = useState([...todoArr]);
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState("");
+  const [title, setTitle] = useState("");
+  const [desc, setDesc] = useState("");
+  const [tog, setTog] = useState(false);
+
+  function del(key) {
+    setUpdated(updated.filter((item, index) => index !== key));
+  }
+
+  function edit(key) {
+    setTog(!tog);
+
+    setTitle(updated[key].title);
+    setDesc(updated[key].desc);
+
+    setUpdated(updated.filter((item, index) => index !== key))
+    del(key)
+  }
 
   return (
     <div>
-      <input type='text' name='search' placeholder="Search" value={search} onChange={(e) => {setSearch(e.target.value)}}></input>
+      <input type="text" name="search" placeholder="search" value={search} onChange={(e) => { setSearch(e.target.value); }} ></input>
 
-      <TitleDesc updated={updated} setUpdated={setUpdated} />
+      <TitleDesc updated={updated} setUpdated={setUpdated} title={title} desc={desc} setTitle={setTitle} setDesc={setDesc} tog={tog} setTog={setTog} edit={() => {edit(key)}}
+      />
 
-      {updated
-        .filter((i) => i.title.toLowerCase().includes(search.toLowerCase()))
-        .map((item) => (<div> <h3>{item.title}</h3> <p>{item.desc}</p> </div>))}
+      <ul className="list-disc m-4">
+        {updated
+          .filter((i) => i.title.toLowerCase().includes(search.toLowerCase()))
+          .map((item, index) => (
+            <li key={index}>
+              <h4 className="text-lg font-semibold">{item.title}</h4>
+              <p>{item.desc}</p>
+              <button className="px-2 py-1 bg-red-500 rounded-md m-2" onClick={() => { del(index); }} > Delete </button>
+              <button className="px-2 py-1 bg-yellow-500 rounded-md m-2" onClick={() => { edit(index); }} > Edit </button>
+            </li>
+          ))}
+      </ul>
     </div>
   );
 }
 
-const root = createRoot(document.getElementById("root"));
-root.render(<Main />);
+createRoot(document.getElementById("root")).render(<Main />);

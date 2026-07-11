@@ -6,6 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    allowedHosts: ['rouge-bibliographic-saturday-librarian.trycloudflare.com']
+    allowedHosts: ['hydraulic-robust-lottery-longest.trycloudflare.com']
   },
 })
