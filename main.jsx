@@ -4,13 +4,18 @@ import { useState, useEffect } from "react";
 import TitleDesc from "./titledesc.jsx";
 
 function Main() {
-  const todoArr = [{ title: "eat", desc: "banana" }];
+  const todoArr = [
+    { title: "first", desc: "banana" },
+    { title: "second", desc: "banana" },
+    { title: "third", desc: "banana" }
+  ];
 
   const [updated, setUpdated] = useState([...todoArr]);
   const [search, setSearch] = useState("");
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
   const [tog, setTog] = useState(false);
+  const [editKey, setEditkey] = useState(null);
 
   function del(key) {
     setUpdated(updated.filter((item, index) => index !== key));
@@ -18,20 +23,17 @@ function Main() {
 
   function edit(key) {
     setTog(!tog);
+    setEditkey(key)
 
     setTitle(updated[key].title);
     setDesc(updated[key].desc);
-
-    setUpdated(updated.filter((item, index) => index !== key))
-    del(key)
   }
 
   return (
     <div>
       <input type="text" name="search" placeholder="search" value={search} onChange={(e) => { setSearch(e.target.value); }} ></input>
 
-      <TitleDesc updated={updated} setUpdated={setUpdated} title={title} desc={desc} setTitle={setTitle} setDesc={setDesc} tog={tog} setTog={setTog} edit={() => {edit(key)}}
-      />
+      <TitleDesc updated={updated} setUpdated={setUpdated} title={title} desc={desc} setTitle={setTitle} setDesc={setDesc} tog={tog} setTog={setTog} editkey={editKey}/>
 
       <ul className="list-disc m-4">
         {updated
