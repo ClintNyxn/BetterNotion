@@ -25,5 +25,16 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
     "vite": "^8.1.1"
-  }
+  },
+  "description": "Better than Notion!",
+  "main": "vite.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ClintNyxn/BetterNotion.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/ClintNyxn/BetterNotion/issues"
+  },
+  "homepage": "https://github.com/ClintNyxn/BetterNotion#readme"
 }

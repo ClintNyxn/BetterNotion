@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useState, useEffect } from "react";
 
+import Input from "./tiny components/input.jsx";
 import TitleDesc from "./titledesc.jsx";
 
 function Main() {
@@ -28,24 +29,26 @@ function Main() {
     setTitle(updated[key].title);
     setDesc(updated[key].desc);
   }
-
+  let filteredList = []
+  filteredList = updated.filter((i) => i.title.toLowerCase().includes(search.toLowerCase()))
+  
   return (
-    <div>
-      <input type="text" name="search" placeholder="search" value={search} onChange={(e) => { setSearch(e.target.value); }} ></input>
+    <div className="m-2">
 
+    <div className="flex justify-between items-center">
       <TitleDesc updated={updated} setUpdated={setUpdated} title={title} desc={desc} setTitle={setTitle} setDesc={setDesc} tog={tog} setTog={setTog} editkey={editKey}/>
 
-      <ul className="list-disc m-4">
-        {updated
-          .filter((i) => i.title.toLowerCase().includes(search.toLowerCase()))
-          .map((item, index) => (
-            <li key={index}>
-              <h4 className="text-lg font-semibold">{item.title}</h4>
-              <p>{item.desc}</p>
-              <button className="px-2 py-1 bg-red-500 rounded-md m-2" onClick={() => { del(index); }} > Delete </button>
-              <button className="px-2 py-1 bg-yellow-500 rounded-md m-2" onClick={() => { edit(index); }} > Edit </button>
-            </li>
-          ))}
+      <Input type="text" name="search" placeholder="search" value={search} onChange={(e) => { setSearch(e.target.value); }} />
+    </div>
+      <ul className="p-2 bg-gray-200 rounded-md"> 
+      {filteredList.length == 0 && <p>No match found</p> }
+      {filteredList.map((item, index) => ( <li className="bg-gray-300 p-2 m-2 rounded-md flex justify-between items-center" key={index}>
+        <div>
+          <h4 className="text-lg font-semibold ">{item.title}</h4> <p>{item.desc}</p> 
+        </div>
+        <div>
+          <button className="px-2 py-1 bg-red-500 rounded-md mx-1" onClick={() => {del(index)}} > Delete </button>
+          <button className="px-2 py-1 bg-yellow-500 rounded-md mx-1" onClick={() => {edit(index)}} > Edit </button> </div> </li>))}
       </ul>
     </div>
   );
